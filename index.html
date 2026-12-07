@@ -83,8 +83,9 @@
   </div>
 
   <div id="pantallaAcciones" class="box hidden">
-    <h2 id="lblNombre" style="text-align:center; color:var(--gold); margin-top:0;">Nombre</h2>
-    <p id="lblTiempoCarga" style="text-align:center;color:#777;font-size:.68rem;margin:-8px 0 14px;">Ficha lista cuando se seleccione un cliente</p>
+    <h2 id="lblNombre" style="text-align:center; color:var(--gold); margin:0 0 2px;">Nombre</h2>
+    <p id="lblIdCliente" style="text-align:center;color:#b8b8b8;font-size:.76rem;font-weight:700;letter-spacing:.08em;margin:0 0 8px;">CLI-001</p>
+    <p id="lblTiempoCarga" style="text-align:center;color:#777;font-size:.68rem;margin:0 0 14px;">Ficha lista cuando se seleccione un cliente</p>
     
     <div class="stat-box" id="cajaCerveza">
       <h4>🍺Tarjeta de Cerveza</h4><p id="statCerveza">0/9</p>
@@ -285,6 +286,7 @@
     if (!res || !res.exito || !id) return alert('La respuesta del servidor está incompleta.');
     idCliente = id;
     $('lblNombre').textContent = res.cliente.nombre;
+    $('lblIdCliente').textContent = id;
     $('lblTiempoCarga').textContent = `Ficha: ${res._msCliente ?? '—'} ms · servidor: ${res._msServidor ?? '—'} ms`;
 
     actualizarEstadoCerveza(res.saldos.cerveza, false, res.saldos.premiosChopPendientes, res.saldos.proximoVencimientoChop);
@@ -354,6 +356,7 @@
       const piqueos = Math.max(0, Number(res.saldos.piqueos) || 0);
       actualizarBotonPiqueos(piqueos, res.saldos.vencimientoPiqueo);
       if (res.cliente && res.cliente.nombre) $('lblNombre').textContent = res.cliente.nombre;
+      $('lblIdCliente').textContent = idConsulta;
       $('lblTiempoCarga').textContent = `Ficha actualizada: ${res._msCliente ?? '—'} ms · servidor: ${res._msServidor ?? '—'} ms`;
       return true;
     } catch (err) {
